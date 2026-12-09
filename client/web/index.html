@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>LAN Chat</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- ───────────── Login / register ───────────── -->
+  <section id="login-screen" class="screen" hidden>
+    <form id="auth-form" class="auth-card" novalidate>
+      <div class="brand">
+        <img src="icon.svg" alt="" width="44" height="44">
+        <div>
+          <h1>LAN Chat</h1>
+          <p class="muted">Real-time messaging over your local network</p>
+        </div>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Account">
+        <button type="button" role="tab" data-mode="login" aria-selected="true">Log in</button>
+        <button type="button" role="tab" data-mode="register" aria-selected="false">Register</button>
+      </div>
+
+      <label>Username
+        <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+               required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" placeholder="e.g. alice">
+      </label>
+      <label class="register-only" hidden>Display name
+        <input name="displayName" maxlength="40" autocomplete="nickname" placeholder="Alice Ahmed">
+      </label>
+      <label>Password
+        <input name="password" type="password" required minlength="4" maxlength="128" autocomplete="current-password">
+      </label>
+
+      <fieldset class="protocol-pick">
+        <legend>Application protocol</legend>
+        <label class="radio"><input type="radio" name="protocol" value="json" checked>
+          <span><b>JSON</b><small>chat.json.v1 · text frames</small></span></label>
+        <label class="radio"><input type="radio" name="protocol" value="cbp">
+          <span><b>CBP binary</b><small>chat.cbp.v1 · custom</small></span></label>
+      </fieldset>
+
+      <p id="auth-error" class="error" role="alert" hidden></p>
+      <button id="auth-submit" class="primary" type="submit">Log in</button>
+      <p class="muted small center">Server: <span id="server-host"></span></p>
+    </form>
+  </section>
+
+  <!-- ───────────── Main chat UI ───────────── -->
+  <section id="main-screen" class="screen" hidden>
+    <aside id="sidebar">
+      <header class="bar">
+        <div class="me">
+          <span id="me-avatar" class="avatar"></span>
+          <div class="me-text">
+            <strong id="me-name"></strong>
+            <span id="conn-pill" class="pill" data-state="connecting"><i></i><span id="conn-text">Connecting…</span></span>
+          </div>
+        </div>
+        <div class="bar-actions">
+          <button id="new-group-btn" class="icon-btn" title="New group" aria-label="New group">
+            <svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.7 0-6 1.3-6 3.5V19h8v-2.5c0-1 .4-1.9 1.1-2.6A9.6 9.6 0 0 0 8 13Zm8 0c-2.7 0-6 1.3-6 3.5V19h12v-2.5c0-2.2-3.3-3.5-6-3.5Z"/><path d="M20 4v2h2v1.5h-2v2h-1.5v-2h-2V6h2V4Z"/></svg>
+          </button>
+          <button id="settings-btn" class="icon-btn" title="Settings & network test" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.4h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.4ZM13 15.5A3.5 3.5 0 1 1 16.5 12 3.5 3.5 0 0 1 13 15.5Z" transform="translate(-1 0)"/></svg>
+          </button>
+        </div>
+      </header>
+      <nav id="conv-list" aria-label="Conversations"></nav>
+    </aside>
+
+    <main id="chat" aria-live="polite">
+      <div id="chat-empty" class="empty-state">
+        <img src="icon.svg" alt="" width="64" height="64">
+        <h2>Pick a conversation</h2>
+        <p class="muted">Each person and group has its own chat log.</p>
+      </div>
+      <div id="chat-view" hidden>
+        <header class="bar chat-bar">
+          <button id="back-btn" class="icon-btn back" aria-label="Back to conversations">
+            <svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12Z"/></svg>
+          </button>
+          <span id="chat-avatar" class="avatar"></span>
+          <div class="chat-title">
+            <strong id="chat-name"></strong>
+            <span id="chat-sub" class="muted small"></span>
+          </div>
+        </header>
+        <div id="messages" role="log" aria-label="Messages"></div>
+        <div id="chat-offline" class="banner offline" hidden>You are offline — new messages wait in the outbox and send automatically when you reconnect.</div>
+        <form id="composer" autocomplete="off">
+          <textarea id="composer-input" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"
+                    enterkeyhint="send"></textarea>
+          <button id="send-btn" class="send" type="submit" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2Z"/></svg>
+          </button>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <!-- ───────────── New group dialog ───────────── -->
+  <dialog id="group-dialog">
+    <form id="group-form" method="dialog">
+      <h2>New group</h2>
+      <label>Group name
+        <input name="name" required maxlength="40" placeholder="Networks project">
+      </label>
+      <p class="label">Members</p>
+      <div id="group-members" class="checklist"></div>
+      <p id="group-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button type="submit" class="primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ───────────── Settings / diagnostics dialog ───────────── -->
+  <dialog id="settings-dialog">
+    <div class="dialog-body">
+      <h2>Settings &amp; diagnostics</h2>
+
+      <p class="label">Application protocol</p>
+      <div class="segmented" id="protocol-switch">
+        <button type="button" data-protocol="json">JSON</button>
+        <button type="button" data-protocol="cbp">CBP binary</button>
+      </div>
+      <p class="muted small">Switching reconnects with the other protocol, then syncs what you missed.</p>
+
+      <p class="label">This connection</p>
+      <dl id="conn-stats" class="stats"></dl>
+
+      <p class="label">Network test</p>
+      <p class="muted small">Sends 50 PINGs and measures round-trip time. Run it near the router and far from it to compare.</p>
+      <div class="row">
+        <input id="nettest-label" placeholder="Label, e.g. near AP" maxlength="30">
+        <button id="nettest-run" class="primary" type="button">Run test</button>
+      </div>
+      <div id="nettest-out" class="nettest"></div>
+
+      <div class="dialog-actions">
+        <button id="logout-btn" type="button" class="danger">Log out</button>
+        <button type="button" class="ghost" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toasts" aria-live="assertive"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
