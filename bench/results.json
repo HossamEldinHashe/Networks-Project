@@ -1,0 +1,293 @@
+{
+  "environment": {
+    "date": "2026-12-09T11:31:49.699Z",
+    "node": "v22.23.5",
+    "platform": "Linux 6.18.44-fc-v1422 x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "network": "loopback (127.0.0.1), server in the same process",
+    "storage": "better-sqlite3"
+  },
+  "size": [
+    {
+      "message": "SEND, 5-char body",
+      "jsonBytes": 85,
+      "cbpBytes": 72,
+      "cbpVsJson": "-15.3%"
+    },
+    {
+      "message": "SEND, 50-char body",
+      "jsonBytes": 130,
+      "cbpBytes": 117,
+      "cbpVsJson": "-10.0%"
+    },
+    {
+      "message": "SEND, 500-char body",
+      "jsonBytes": 580,
+      "cbpBytes": 567,
+      "cbpVsJson": "-2.2%"
+    },
+    {
+      "message": "MSG (delivered), 50-char body",
+      "jsonBytes": 175,
+      "cbpBytes": 142,
+      "cbpVsJson": "-18.9%"
+    },
+    {
+      "message": "ACK",
+      "jsonBytes": 87,
+      "cbpBytes": 70,
+      "cbpVsJson": "-19.5%"
+    },
+    {
+      "message": "PING",
+      "jsonBytes": 31,
+      "cbpBytes": 24,
+      "cbpVsJson": "-22.6%"
+    },
+    {
+      "message": "AUTH_OK (4 users, 1 group)",
+      "jsonBytes": 499,
+      "cbpBytes": 281,
+      "cbpVsJson": "-43.7%"
+    }
+  ],
+  "codec": [
+    {
+      "codec": "JSON",
+      "encodeUs": 0.53,
+      "decodeUs": 0.446
+    },
+    {
+      "codec": "CBP",
+      "encodeUs": 1.272,
+      "decodeUs": 0.83
+    }
+  ],
+  "latency": [
+    {
+      "transport": "ws-json",
+      "n": 1000,
+      "mean": 0.094,
+      "p50": 0.064,
+      "p95": 0.155,
+      "p99": 0.803,
+      "max": 3.476,
+      "pingRttMean": 0.027
+    },
+    {
+      "transport": "ws-cbp",
+      "n": 1000,
+      "mean": 0.077,
+      "p50": 0.054,
+      "p95": 0.127,
+      "p99": 0.708,
+      "max": 3.454,
+      "pingRttMean": 0.024
+    },
+    {
+      "transport": "tcp-cbp",
+      "n": 1000,
+      "mean": 0.062,
+      "p50": 0.043,
+      "p95": 0.096,
+      "p99": 0.371,
+      "max": 1.793,
+      "pingRttMean": 0.017
+    }
+  ],
+  "throughput": [
+    {
+      "transport": "ws-json",
+      "messages": 5000,
+      "seconds": 0.206,
+      "msgsPerSec": 24259,
+      "recvBytesPerMsg": 155
+    },
+    {
+      "transport": "ws-cbp",
+      "messages": 5000,
+      "seconds": 0.211,
+      "msgsPerSec": 23669,
+      "recvBytesPerMsg": 124
+    },
+    {
+      "transport": "tcp-cbp",
+      "messages": 5000,
+      "seconds": 0.24,
+      "msgsPerSec": 20810,
+      "recvBytesPerMsg": 125
+    }
+  ],
+  "scalability": [
+    {
+      "clients": 2,
+      "messages": 40,
+      "delivered": 40,
+      "offeredMsgsPerSec": 40,
+      "n": 40,
+      "mean": 0.223,
+      "p50": 0.22,
+      "p95": 0.345,
+      "p99": 0.531,
+      "max": 0.531,
+      "serverAvgHandlingMs": 0.038
+    },
+    {
+      "clients": 10,
+      "messages": 200,
+      "delivered": 200,
+      "offeredMsgsPerSec": 200,
+      "n": 200,
+      "mean": 0.208,
+      "p50": 0.154,
+      "p95": 0.354,
+      "p99": 3.687,
+      "max": 3.697,
+      "serverAvgHandlingMs": 0.05
+    },
+    {
+      "clients": 50,
+      "messages": 1000,
+      "delivered": 1000,
+      "offeredMsgsPerSec": 1000,
+      "n": 1000,
+      "mean": 0.323,
+      "p50": 0.223,
+      "p95": 0.673,
+      "p99": 3.886,
+      "max": 4.861,
+      "serverAvgHandlingMs": 0.065
+    },
+    {
+      "clients": 100,
+      "messages": 2000,
+      "delivered": 2000,
+      "offeredMsgsPerSec": 2000,
+      "n": 2000,
+      "mean": 0.55,
+      "p50": 0.437,
+      "p95": 1.1,
+      "p99": 3.759,
+      "max": 4.844,
+      "serverAvgHandlingMs": 0.056
+    },
+    {
+      "clients": 200,
+      "messages": 4000,
+      "delivered": 4000,
+      "offeredMsgsPerSec": 4000,
+      "n": 4000,
+      "mean": 1.059,
+      "p50": 0.783,
+      "p95": 3.696,
+      "p99": 4.904,
+      "max": 5.508,
+      "serverAvgHandlingMs": 0.054
+    }
+  ],
+  "groupFanout": [
+    {
+      "recipients": 1,
+      "kind": "direct message",
+      "n": 300,
+      "mean": 0.056,
+      "p50": 0.04,
+      "p95": 0.086,
+      "p99": 0.165,
+      "max": 3.166
+    },
+    {
+      "recipients": 2,
+      "kind": "group (time to last member)",
+      "n": 200,
+      "mean": 0.105,
+      "p50": 0.055,
+      "p95": 0.183,
+      "p99": 2.01,
+      "max": 3.173
+    },
+    {
+      "recipients": 5,
+      "kind": "group (time to last member)",
+      "n": 200,
+      "mean": 0.118,
+      "p50": 0.08,
+      "p95": 0.194,
+      "p99": 0.949,
+      "max": 3.015
+    },
+    {
+      "recipients": 10,
+      "kind": "group (time to last member)",
+      "n": 200,
+      "mean": 0.143,
+      "p50": 0.106,
+      "p95": 0.274,
+      "p99": 0.964,
+      "max": 2.529
+    },
+    {
+      "recipients": 25,
+      "kind": "group (time to last member)",
+      "n": 200,
+      "mean": 0.391,
+      "p50": 0.274,
+      "p95": 0.773,
+      "p99": 2.947,
+      "max": 3.075
+    },
+    {
+      "recipients": 50,
+      "kind": "group (time to last member)",
+      "n": 200,
+      "mean": 0.672,
+      "p50": 0.55,
+      "p95": 1.276,
+      "p99": 3.266,
+      "max": 3.414
+    }
+  ],
+  "sync": [
+    {
+      "history": 1000,
+      "transport": "ws-json",
+      "fullSyncMs": 6.6,
+      "fullSyncKB": 173.9,
+      "fullMsgs": 1000,
+      "incrementalMs": 0.2,
+      "incrementalBytes": 1836,
+      "incrementalMsgs": 10
+    },
+    {
+      "history": 1000,
+      "transport": "ws-cbp",
+      "fullSyncMs": 6.1,
+      "fullSyncKB": 141.6,
+      "fullMsgs": 1000,
+      "incrementalMs": 0.13,
+      "incrementalBytes": 1479,
+      "incrementalMsgs": 10
+    },
+    {
+      "history": 5000,
+      "transport": "ws-json",
+      "fullSyncMs": 32.3,
+      "fullSyncKB": 873.5,
+      "fullMsgs": 5000,
+      "incrementalMs": 0.19,
+      "incrementalBytes": 1846,
+      "incrementalMsgs": 10
+    },
+    {
+      "history": 5000,
+      "transport": "ws-cbp",
+      "fullSyncMs": 35.9,
+      "fullSyncKB": 712.1,
+      "fullMsgs": 5000,
+      "incrementalMs": 0.13,
+      "incrementalBytes": 1489,
+      "incrementalMsgs": 10
+    }
+  ]
+}
