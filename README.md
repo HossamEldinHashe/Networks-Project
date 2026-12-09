@@ -74,7 +74,7 @@ macOS/Linux: `HTTP_PORT=8080 npm start` · Windows PowerShell: `$env:HTTP_PORT=8
    - **Network test** (50 PINGs → RTT avg/p50/p95/jitter/loss), to measure "near vs far from the access point".
 5. Message status: 🕓 *waiting for server* (in the outbox) → ✓ *stored on server* (ACK received, with its `seq`).
 
-### Demo of offline sync (rubric item)
+### Offline sync
 Put Phone B in airplane mode, send messages from Phone A, then turn Wi-Fi back on.
 B reconnects by itself (back-off ≤ 5 s, or at once when the page regains focus or
 network). It sends `SYNC{since: lastSeq}` and shows a "Synced N messages you
@@ -111,7 +111,7 @@ client/
   node-client.js    Node client library used by CLI, tests and benchmarks
 test/               node:test suites (codec + end-to-end server tests)
 bench/              benchmark script and the latest results
-docs/               design document (MD + PDF), demo script, oral-defense guide, team plan
+docs/               design document (Markdown + PDF)
 ```
 
 ## 4. Wire protocols (summary)
