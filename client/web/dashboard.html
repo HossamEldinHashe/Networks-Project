@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAN Chat · Server dashboard</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>Server dashboard</h1>
+        <p class="muted"><span id="live" class="dot"></span> <span id="live-text">connecting…</span> · uptime <span id="uptime">–</span></p>
+      </div>
+    </div>
+    <div class="join">
+      <img id="qr" alt="QR code of the join URL" width="132" height="132">
+      <div>
+        <p class="muted small">Phones join at</p>
+        <ul id="urls"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" id="cards"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Traffic (last 60 s)</h2>
+        <div class="legend"><span class="sw a"></span>chat messages/s <span class="sw b"></span>KB/s in+out</div>
+      </div>
+      <canvas id="chart" height="160"></canvas>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <h2>Per protocol</h2>
+        <table id="proto-table">
+          <thead><tr><th>Protocol</th><th>Active</th><th>Frames in / out</th><th>Bytes in / out</th><th>Avg bytes / frame out</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>Reliability &amp; processing</h2>
+        <dl id="reliability" class="kv"></dl>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Active connections</h2>
+      <div class="table-wrap">
+        <table id="conn-table">
+          <thead><tr><th>#</th><th>User</th><th>Protocol</th><th>Address</th><th>RTT</th><th>Connected</th><th>Idle</th><th>Frames in / out</th><th>Bytes in / out</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/dashboard.js"></script>
+</body>
+</html>
