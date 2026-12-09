@@ -11,7 +11,7 @@ no internet access needed.
 | Application | **Protocol 1 `chat.json.v1`**: JSON text frames. **Protocol 2 `chat.cbp.v1`**: our own binary protocol (12-byte header, CRC-32, TLV fields). The protocol is chosen per connection in the WebSocket handshake. HTTP, SSE (live metrics) and a UDP discovery protocol do the supporting jobs. |
 | Extra features | **(1) User registration + persistent SQLite storage** (full history on any device). **(2) Group chat.** |
 
-The design document is [`docs/DESIGN.md`](docs/DESIGN.md) (printable PDF: [`docs/Design_Document.pdf`](docs/Design_Document.pdf)).
+The design document is [`docs/Design_Document.pdf`](docs/Design_Document.pdf).
 
 ---
 
@@ -111,7 +111,7 @@ client/
   node-client.js    Node client library used by CLI, tests and benchmarks
 test/               node:test suites (codec + end-to-end server tests)
 bench/              benchmark script and the latest results
-docs/               design document (Markdown + PDF)
+docs/               design document (PDF)
 ```
 
 ## 4. Wire protocols (summary)
